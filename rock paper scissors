@@ -1,0 +1,95 @@
+import random # Import the module needed to generate random numbers for the computer's turn
+
+# --- ASCII ART ---
+# Storing the art in variables to keep the main code clean later.
+rock = '''
+    _______
+---'   ____)
+      (_____)
+      (_____)
+      (____)
+---.__(___)
+'''
+
+paper = '''
+    _______
+---'   ____)____
+          ______)
+          _______)
+         _______)
+---.__________)
+'''
+
+scissors = '''
+    _______
+---'   ____)____
+          ______)
+       __________)
+      (____)
+---.__(___)
+'''
+
+# --- DATA STRUCTURES ---
+
+# List of Art: Allows us to print art using an index number (0, 1, or 2).
+# Index 0 = Rock, Index 1 = Paper, Index 2 = Scissors.
+rps_art_list = [rock, paper, scissors]
+
+# List of Text Names: Matches the order of the art list above.
+rps_text_list = ["rock", "paper", "scissors"]
+
+# Dictionary (Mapping): The "Translator".
+# This connects the user's input (string) to the game logic (integers).
+# We accept words ("rock") and numbers ("0") as valid keys.
+mapping = {"rock": 0, "paper": 1, "scissors": 2, "0": 0, "1": 1, "2": 2}
+
+# --- GAME INPUT ---
+
+# 1. Ask the user for input.
+# .lower() converts "Rock" or "ROCK" to "rock" so it matches our dictionary keys.
+my_choice = input("Choose between Rock, Paper, Scissors or Type 0 for"
+      " Rock, 1 for Paper, 2 for Scissors ? ").lower()
+
+# 2. Computer makes a random choice between 0 and 2.
+computer_choice = random.randint(0,2)
+
+
+# --- VALIDATION & LOGIC ---
+
+# Check if the user's input exists in our mapping dictionary.
+# If the key is missing (e.g., user typed "lizard"), the game stops.
+if my_choice not in mapping:
+    print("Wrong, try again")
+    exit() # Exits the program immediately so the rest of the code doesn't crash.
+
+else:
+    # Print User's Choice
+    # Use mapping[my_choice] (0, 1, or 2) to pull the correct name and art from the lists.
+    print('You choose : ' + rps_text_list[mapping[my_choice]])
+    print(rps_art_list[mapping[my_choice]])
+
+    print("") # Empty line for spacing
+
+    # Print Computer's Choice
+    print('Your opponent choose : ' + rps_text_list[computer_choice])
+    print(rps_art_list[computer_choice])
+
+    # --- DETERMINE WINNER ---
+
+    # 1. Check for Tie
+    # We compare the two integers directly.
+    if mapping[my_choice] == computer_choice:
+        print("It's a tie")
+
+        # 2. Check for User Win using Modulo Arithmetic
+        # The logic: (Player - Computer) % 3 == 1 covers all winning scenarios.
+        # Logic breakdown:
+        # Paper (1) - Rock (0) = 1.      1 % 3 == 1 (Win)
+        # Scissors (2) - Paper (1) = 1.  1 % 3 == 1 (Win)
+        # Rock (0) - Scissors (2) = -2. -2 % 3 == 1 (Win, because logic wraps around)
+    elif (mapping[my_choice] - computer_choice) % 3 == 1:
+        print("It's a Win")
+
+        # 3. If it's not a tie and not a win, it must be a loss.
+    else:
+        print("It's a Lose")
